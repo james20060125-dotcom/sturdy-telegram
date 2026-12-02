@@ -7,10 +7,14 @@ Order::Order(int id, const string& pickupGps, const string& dropoffGps) {
   this->dropoffGps = dropoffGps;
   status = OrderStatus::Pending;
 }
-int Order:getId() const{
+int Order::getId() const{
   return this->id;}
-string Order:getPickupGps() const{
+string Order::getPickupGps() const{
   return this->pickupGps;}
-string Order:getdropoffGps() const{
+string Order::getdropoffGps() const{
   return this-> dropoffGps;}
+OrderStatus Order::getOrderStatus() const{
+  return status;}
+void Order::setStatus(OrderStatus newstatus){
+  status=newstatus;}
 
