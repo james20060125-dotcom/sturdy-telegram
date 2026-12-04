@@ -1,4 +1,4 @@
-[self_learned_topic_learning_materials.md](https://github.com/user-attachments/files/35875771/self_learned_topic_learning_materials.md)
+
 # Self-Learned C++ Topic: Smart Pointers (`std::unique_ptr`), Exception Handling, Haversine Distance Calculation, and Modular Architecture
 
 ## 1. Overview & Self-Learning Context
