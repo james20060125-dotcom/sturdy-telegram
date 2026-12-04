@@ -5,7 +5,17 @@
 #include <vector>
 #include "Courier.h"
 #include "Order.h"
+struct GpsPoint {
+    double lat_deg;
+    double lon_deg;
+};
 
+constexpr double kEarthRadiusMeters = 6371008.8;
+constexpr double kPi = 3.14159265358979323846;
+
+constexpr double degToRad(double deg) {
+    return deg * (kPi / 180.0);
+}
 class Dispatch {
 private:
     std::vector<Order> Order_info;
