@@ -7,7 +7,7 @@
 
 using namespace std;
 
-pair<double, double> Dispatch::parseLatLon(const string& input, char delimiter) {
+pair<double, double> DispatchEngine::parseLatLon(const string& input, char delimiter) {
     stringstream ss(input);
     string part1;
     string part2;
@@ -21,7 +21,7 @@ pair<double, double> Dispatch::parseLatLon(const string& input, char delimiter) 
     return {first, second};
 }
 
-double Dispatch::haversineDistanceMeters(const GpsPoint& a, const GpsPoint& b) {
+double DispatchEngine::haversineDistanceMeters(const GpsPoint& a, const GpsPoint& b) {
     const double lat1 = degToRad(a.lat_deg);
     const double lon1 = degToRad(a.lon_deg);
     const double lat2 = degToRad(b.lat_deg);
@@ -42,15 +42,15 @@ double Dispatch::haversineDistanceMeters(const GpsPoint& a, const GpsPoint& b) {
     return kEarthRadiusMeters * centralAngle;
 }
 
-void Dispatch::addOrder(const Order& order) {
+void DispatchEngine::addOrder(const Order& order) {
     Order_info.push_back(order);
 }
 
-void Dispatch::addCourier(const Courier& courier) {
+void DispatchEngine::addCourier(const Courier& courier) {
     Courier_info.push_back(courier);
 }
 
-int Dispatch::Nearest_courier(int orderId) {
+int DispatchEngine::Nearest_courier(int orderId) {
     const Order* targetOrder = nullptr;
     for (const auto& order : Order_info) {
         if (order.getId() == orderId) {
@@ -63,14 +63,15 @@ int Dispatch::Nearest_courier(int orderId) {
         return -1;
     }
 
-    auto [orderLat, orderLon] = parseLatLon(targetOrder->getPickupLocation(), ',');
+    // Replace getPickupGps() and courier.getGps() with your actual getter names
+    auto [orderLat, orderLon] = parseLatLon(targetOrder->getPickupGps(), ',');
     GpsPoint pickup{orderLat, orderLon};
 
     int bestCourierId = -1;
     double bestDistance = numeric_limits<double>::infinity();
 
     for (const auto& courier : Courier_info) {
-        auto [courierLat, courierLon] = parseLatLon(courier.getLocation(), ',');
+        auto [courierLat, courierLon] = parseLatLon(courier.getGps(), ',');
         GpsPoint courierPos{courierLat, courierLon};
 
         double dist = haversineDistanceMeters(pickup, courierPos);
