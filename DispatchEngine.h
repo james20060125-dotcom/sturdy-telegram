@@ -1,5 +1,5 @@
-#ifndef DISPATCH_H
-#define DISPATCH_H
+#ifndef DISPATCHENGINE_H
+#define DISPATCHENGINE_H
 
 #include <string>
 #include <vector>
@@ -16,7 +16,7 @@ constexpr double kPi = 3.14159265358979323846;
 constexpr double degToRad(double deg) {
     return deg * (kPi / 180.0);
 }
-class Dispatch {
+class DispatchEngine {
 private:
     std::vector<Order> Order_info;
     std::vector<Courier> Courier_info;
@@ -30,5 +30,4 @@ public:
     int Nearest_courier(int orderId);
 };
 #endif
-  
   
