@@ -1,23 +1,27 @@
 #include "DispatchEngine.h"
-#include <string>
 #include <algorithm>
 #include <cmath>
-#include <iomanip>
-#include <iostream>
+#include <limits>
+#include <sstream>
+#include <stdexcept>
+
 using namespace std;
-struct GpsPoint {
-    double lat_deg;
-    double lon_deg;
-};
 
-constexpr double kEarthRadiusMeters = 6371008.8; // Mean Earth radius (IUGG)
-constexpr double kPi = 3.14159265358979323846;
+pair<double, double> Dispatch::parseLatLon(const string& input, char delimiter) {
+    stringstream ss(input);
+    string part1;
+    string part2;
 
-constexpr double degToRad(double deg) {
-    return deg * (kPi / 180.0);
+    if (!getline(ss, part1, delimiter) || !getline(ss, part2, delimiter)) {
+        throw invalid_argument("Expected two values separated by delimiter");
+    }
+
+    double first = stod(part1);
+    double second = stod(part2);
+    return {first, second};
 }
 
-double calculateDistance(const GpsPoint& a, const GpsPoint& b) {
+double Dispatch::haversineDistanceMeters(const GpsPoint& a, const GpsPoint& b) {
     const double lat1 = degToRad(a.lat_deg);
     const double lon1 = degToRad(a.lon_deg);
     const double lat2 = degToRad(b.lat_deg);
@@ -26,40 +30,52 @@ double calculateDistance(const GpsPoint& a, const GpsPoint& b) {
     const double dLat = lat2 - lat1;
     const double dLon = lon2 - lon1;
 
-    const double sinHalfLat = std::sin(dLat / 2.0);
-    const double sinHalfLon = std::sin(dLon / 2.0);
+    const double sinHalfLat = sin(dLat / 2.0);
+    const double sinHalfLon = sin(dLon / 2.0);
 
     const double h = sinHalfLat * sinHalfLat +
-                     std::cos(lat1) * std::cos(lat2) * sinHalfLon * sinHalfLon;
+                     cos(lat1) * cos(lat2) * sinHalfLon * sinHalfLon;
 
-    // Clamp to [0.0, 1.0] to guard against floating-point rounding past 1.0
-    const double clampedH = std::min(1.0, std::max(0.0, h));
-    const double centralAngle = 2.0 * std::asin(std::sqrt(clampedH));
+    const double clampedH = min(1.0, max(0.0, h));
+    const double centralAngle = 2.0 * asin(sqrt(clampedH));
 
     return kEarthRadiusMeters * centralAngle;
 }
-  
+
+void Dispatch::addOrder(const Order& order) {
+    Order_info.push_back(order);
+}
+
+void Dispatch::addCourier(const Courier& courier) {
+    Courier_info.push_back(courier);
+}
+
 int Dispatch::Nearest_courier(int orderId) {
-    // 1. Find the order's pickup GPS from Order_info
-    std::string targetPickupGps = "";
+    const Order* targetOrder = nullptr;
     for (const auto& order : Order_info) {
         if (order.getId() == orderId) {
-            targetPickupGps = order.getPickupGps();
+            targetOrder = &order;
             break;
         }
     }
-    if (targetPickupGps.empty()) return -1; // Order not found
 
-    // 2. Compare against every courier's own GPS in Courier_info
+    if (targetOrder == nullptr || Courier_info.empty()) {
+        return -1;
+    }
+
+    auto [orderLat, orderLon] = parseLatLon(targetOrder->getPickupLocation(), ',');
+    GpsPoint pickup{orderLat, orderLon};
+
     int bestCourierId = -1;
-    double minDistance = 1e9; // Large initial value
+    double bestDistance = numeric_limits<double>::infinity();
 
     for (const auto& courier : Courier_info) {
-        if (!getStatus():Courier) continue;
+        auto [courierLat, courierLon] = parseLatLon(courier.getLocation(), ',');
+        GpsPoint courierPos{courierLat, courierLon};
 
-        double dist = calculateDistance(courier.getGps(), targetPickupGps);
-        if (dist < minDistance) {
-            minDistance = dist;
+        double dist = haversineDistanceMeters(pickup, courierPos);
+        if (dist < bestDistance) {
+            bestDistance = dist;
             bestCourierId = courier.getId();
         }
     }
