@@ -1,4 +1,4 @@
-##include "Courier.h"
+#include "Courier.h"
 #include "DispatchEngine.h"
 #include "Order.h"
 
@@ -9,11 +9,11 @@
 using namespace std;
 
 int main() {
-    Dispatch engine;
+    DispatchEngine engine;
 
     try {
         // Sample orders and couriers using "lat, lon" strings
-        Order order1(101, "22.2849, 114.1589");
+        Order order1(101, "22.2849, 114.1589", "22.3020, 114.1740");
         engine.addOrder(order1);
 
         Courier c1(1, "22.2944, 114.1686");
