@@ -51,4 +51,4 @@ make
 *(Note: If `Storage.cpp` is not yet in your folder, add `Storage.cpp` or remove it from `SRCS` in `Makefile` before running `make`.)*
 
 ## 7. Video Demonstration
-* **Demo Video Link:** *[Insert Online Video Demonstration URL here — max 2 minutes]*
+* **Demo Video Link:** *[(https://youtu.be/b8Gmxv9zcJs)]*
