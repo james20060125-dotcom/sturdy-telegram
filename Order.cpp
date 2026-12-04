@@ -11,7 +11,7 @@ int Order::getId() const{
   return this->id;}
 string Order::getPickupGps() const{
   return this->pickupGps;}
-string Order::getdropoffGps() const{
+string Order::getDropoffGps() const{
   return this-> dropoffGps;}
 OrderStatus Order::getOrderStatus() const{
   return status;}
