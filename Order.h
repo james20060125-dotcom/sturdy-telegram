@@ -31,7 +31,7 @@ public:
     int getId() const; //to read the datas in the order without changing it
     string getPickupGps() const;
     string getDropoffGps() const;
-    OrderStatus getOrderstatus() const;
+    OrderStatus getOrderStatus() const;
  
     // Setters / Actions: <return_type> <name>(<parameters>);
     void setStatus(OrderStatus newStatus);
