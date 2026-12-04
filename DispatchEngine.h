@@ -12,7 +12,9 @@ private:
   std::vector<Courier> Courier_info;
 
 public:
-  int Nearest_courier(const std::string& Gps, const std::string& pickupgps);
+  void addOrder(const Order& order);
+  void addCourier(const Courier& courier);
+  int Nearest_courier(int orderId);
 };
 #endif
   
