@@ -2,43 +2,81 @@
 #include "DispatchEngine.h"
 #include "Order.h"
 
-#include <exception>
 #include <iostream>
+#include <limits>
 #include <string>
 
 using namespace std;
 
+void clearCin() {
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+}
+
 int main() {
     DispatchEngine engine;
+    engine.addOrder(Order(101, "22.3814, 114.1889"));
+    engine.addCourier(Courier(1, "22.3810, 114.1875"));
+    engine.addCourier(Courier(2, "22.3733, 114.1786"));
 
-    try {
-        // Sample orders and couriers using "lat, lon" strings
-        Order order1(101, "22.2849, 114.1589", "22.3020, 114.1740");
-        engine.addOrder(order1);
-
-        Courier c1(1, "22.2944, 114.1686");
-        Courier c2(2, "22.2793, 114.1628");
-        Courier c3(3, "22.3721, 114.1113");
-
-        engine.addCourier(c1);
-        engine.addCourier(c2);
-        engine.addCourier(c3);
-
-        int nearestId = engine.Nearest_courier(101);
-        if (nearestId != -1) {
-            cout << "Nearest courier for order 101: Courier #" << nearestId << '\n';
-        } else {
-            cout << "No available courier or order not found.\n";
+    while (true) {
+        cout << "\n1. Add order\n2. Add courier\n3. Find nearest courier\n4. List\n0. Exit\n";
+        cout << "What may I help you today?\n";
+        cout << "Enter : "<< "\n";
+        int choice;
+        if (!(cin >> choice)) {
+            clearCin();
+            continue;
         }
+        clearCin();
 
-        // Edge-case check: unknown order ID
-        int missingOrderId = engine.Nearest_courier(999);
-        if (missingOrderId == -1) {
-            cout << "Order 999 not found (handled cleanly).\n";
+        try {
+            if (choice == 1) {
+                int id;
+                string pickup, dropoff;
+                cout << "Order ID: ";
+                cin >> id;
+                clearCin();
+                cout << "Pickup (lat, lon): ";
+                getline(cin, pickup);
+                engine.addOrder(Order(id, pickup));
+            } else if (choice == 2) {
+                int id;
+                string gps;
+                cout << "Courier ID: ";
+                cin >> id;
+                clearCin();
+                cout << "GPS (lat, lon): ";
+                getline(cin, gps);
+                engine.addCourier(Courier(id, gps));
+            } else if (choice == 3) {
+                int orderId;
+                cout << "Order ID: ";
+                cin >> orderId;
+                clearCin();
+                int cid = engine.nearestCourier(orderId);
+                if (cid != -1) {
+                    cout << "Nearest Courier #" << cid << '\n';
+                } else {
+                    cout << "Not found\n";
+                }
+            } else if (choice == 4) {
+                cout << "Orders:\n";
+                for (const auto& o : engine.getOrders()) {
+                    if (o) {
+                        cout << "  #" << o->getId() << " (" << o->getPickupGps() << " -> " << ")\n";
+                    }
+                }
+                cout << "Couriers:\n";
+                for (const auto& c : engine.getCouriers()) {
+                    cout << "  #" << c.getId() << " (" << c.getGps() << ")\n";
+                }
+            } else if (choice == 0) {
+                break;
+            }
+        } catch (const exception& e) {
+            cout << "Error: " << e.what() << '\n';
         }
-    } catch (const exception& ex) {
-        cerr << "Error during dispatch: " << ex.what() << '\n';
-        return 1;
     }
 
     return 0;
