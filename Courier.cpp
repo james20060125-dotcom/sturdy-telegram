@@ -14,3 +14,4 @@ CourierStatus Courier::getStatus() const{
   return status;}
 void Courier::setStatus(CourierStatus newStatus){
   status=newStatus;}
+
