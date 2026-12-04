@@ -121,7 +121,7 @@ h = \sin^2\left(\frac{\Delta\phi}{2}\right) + \cos(\phi_1)\cos(\phi_2)\sin^2\lef
 $$
 
 $$
-d = 2R \cdot \operatorname{atan2}\left(\sqrt{h}, \sqrt{1 - h}\right)
+d = 2R \cdot \mathrm{atan2}\left(\sqrt{h}, \sqrt{1 - h}\right)
 $$
 
 where $R = \text{kEarthRadius} = 6371008.8\text{ m}$ is the mean Earth radius in meters.
